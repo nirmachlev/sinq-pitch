@@ -2522,6 +2522,14 @@ body.hov .cursor-ring { width: 64px; height: 64px; border-color: var(--teal-deep
     tx0 = null;
   });
 
+  // click anywhere to advance (left half = prev, right half = next)
+  // skip clicks on interactive elements so existing buttons keep working
+  document.addEventListener('click', e => {
+    if (e.target.closest('button, a, .arrow-btn, input, textarea, select, [data-no-advance]')) return;
+    if (e.clientX < window.innerWidth * 0.25) go(idx - 1);
+    else go(idx + 1);
+  });
+
   // custom cursor
   const cursor = document.querySelector('.cursor');
   const ring = document.querySelector('.cursor-ring');
